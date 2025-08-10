@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Typing Speed Test</title>
+
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <!-- Background Layer with mountain night-sky -->
+    <div class="background-layer"></div>
+
+    <main class="app">
+        <header class="app-header">
+            <h1 class="app-title">Typing Speed Test</h1>
+            <div class="timer-wrap" aria-hidden="true">
+                <div id="timerRing" class="timer-ring">
+                    <svg viewBox="0 0 100 100" class="timer-svg" role="img" aria-label="time progress">
+                        <circle cx="50" cy="50" r="45" class="ring-bg"></circle>
+                        <circle cx="50" cy="50" r="45" class="ring-fg" id="ringForeground"></circle>
+                    </svg>
+                    <div class="timer-text"><span id="timeLeft">60</span>s</div>
+                </div>
+            </div>
+        </header>
+
+        <section class="test-card" role="region" aria-label="typing test">
+            <div class="quote-area" id="quoteArea" aria-live="polite"></div>
+
+            <textarea id="typingInput" class="typing-input" placeholder="Start typing here..." aria-label="typing input"
+                disabled></textarea>
+
+            <div class="stats-row">
+                <div class="stat">
+                    <div class="stat-label">WPM</div>
+                    <div id="wpmValue" class="stat-value">0</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">Accuracy</div>
+                    <div id="accuracyValue" class="stat-value">0%</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-label">CPM</div>
+                    <div id="cpmValue" class="stat-value">0</div>
+                </div>
+            </div>
+
+            <div class="controls-row">
+                <button id="startButton" class="btn primary">Start</button>
+                <button id="restartButton" class="btn ghost" disabled>Restart</button>
+            </div>
+
+            <div id="resultBox" class="result-box" aria-live="polite" hidden>
+                <h3>Results</h3>
+                <p><strong>WPM:</strong> <span id="resultWpm">0</span></p>
+                <p><strong>Accuracy:</strong> <span id="resultAccuracy">0%</span></p>
+                <p><strong>Time Used:</strong> <span id="resultTime">0</span>s</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
